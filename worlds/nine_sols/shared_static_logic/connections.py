@@ -910,6 +910,7 @@ connections_data = [
     { "from": "Sky Tower - Lower Exit", "to": "LYR - Upper Exit", "requires": [], "portal_name": "ST_BOTTOM_ELEVATOR" },
 
     # Greenhouse
+    { "from": "Greenhouse - Fall Down Elevator Shaft", "to": "Greenhouse - Root Node", "requires": [] },
     {
         "from": "Greenhouse - Root Node", "to": "Greenhouse - Chiyou & 1st Waterfall Hack",
         "requires": [ { "item": "Charged Strike" } ],
@@ -1584,7 +1585,7 @@ connections_data = [
     { "from": "BR - Right Exit", "to": "BR - After Gauntlet", "requires": [] },
 
     { "from": "BR - Right Exit", "to": "Yangu Hall - Left Exit", "requires": [], "portal_name": "BR_RIGHT_PORTAL" },
-    { "from": "Yangu Hall - Right Exit", "to": "BR - After Gauntlet", "requires": [], "portal_name": "YH_LEFT_PORTAL" },
+    { "from": "Yangu Hall - Left Exit", "to": "BR - Right Exit", "requires": [], "portal_name": "YH_LEFT_PORTAL" },
 
     # Yangu Hall
     { "from": "Yangu Hall - Left Exit", "to": "Yangu Hall - After Yanlao", "requires": [] }, # TODO: combat logic?
