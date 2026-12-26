@@ -430,7 +430,7 @@ locations_data = [
     },
     {
         "address": 706, "name": "CTH: Hack 2 Statues",
-        "region": "CTH - Lower Exits", "requires": [
+        "region": "CTH - Between Lower Exits", "requires": [
             { "item": "Tai-Chi Kick" }, # to disable the statue down here
             { "region": "CTH - Vents Statue" }
         ]
@@ -489,7 +489,7 @@ locations_data = [
     },
     {
         "address": 906, "name": "PR (Central): Retrieve Chip From Shanhai 9000",
-        "region": "PR (Central) - Light Bridge", "requires": []
+        "region": "PR (Central) - In Front of Light Bridge", "requires": []
     },
     {
         "address": 907, "name": "PR (Central): Examine Energy Meter",
@@ -736,7 +736,7 @@ locations_data = [
     },
     {
         "address": 1606, "name": "Yinglong Canal: Break Center Yinglong Egg",
-        "region": "Yinglong Canal - Egg Cave & Left Exit", "requires": [ { "anyOf": [
+        "region": "Yinglong Canal - Egg Cave", "requires": [ { "anyOf": [
             { "item": "Wall Climb" }, { "item": "Cloud Leap" }
         ] } ]
     },
@@ -848,15 +848,15 @@ locations_data = [
     # Outer Warehouse
     {
         "address": 1901, "name": "OW: Retrieve Chip From Shanhai 9000",
-        "region": "OW - Root Node & Middle Exits", "requires": []
+        "region": "OW - Root Node", "requires": []
     },
     {
         "address": 1902, "name": "OW: Above Sol Statue",
-        "region": "OW - Root Node & Middle Exits", "requires": []
+        "region": "OW - Root Node", "requires": []
     },
     {
         "address": 1903, "name": "OW: Crusher Gauntlet",
-        "region": "OW - Root Node & Middle Exits", "requires": [ { "anyOf": [
+        "region": "OW - Root Node", "requires": [ { "anyOf": [
             [
                 { "item": "Wall Climb" },
                 { "anyOf": [
@@ -1251,17 +1251,17 @@ locations_data = [
     },
     {
         "address": 2804, "name": "Village: Defeat Red Tiger Elite: Lieguan",
-        "region": "Lieguan Arena", "requires": []
+        "region": "Village - Lieguan Arena", "requires": []
     },
 
     # Galactic Dock
     {
         "address": 2901, "name": "Galactic Dock: Examine Sign",
-        "region": "Galactic Dock - Root Node & Right Exit", "requires": []
+        "region": "Galactic Dock - Root Node", "requires": []
     },
     {
         "address": 2902, "name": "Galactic Dock: Tianhuo Flower",
-        "region": "Galactic Dock - Root Node & Right Exit", "requires": [
+        "region": "Galactic Dock - Root Node", "requires": [
             { "anyOf": [ { "item": "Grapple" }, { "item": "Cloud Leap" } ] }
         ]
     },
@@ -1824,11 +1824,11 @@ locations_data = [
     },
     {
         "address": 3903, "name": "TRC: Ground Floor Bookshelf",
-        "region": "TRC - Ground Floor & Exits", "requires": []
+        "region": "TRC - Ground Floor", "requires": []
     },
     {
         "address": 3904, "name": "TRC: Before Chien Arena",
-        "region": "TRC - Ground Floor & Exits", "requires": []
+        "region": "TRC - Ground Floor", "requires": []
     },
     {
         "address": 3905, "name": "TRC: Above Sol Statue",

@@ -9,11 +9,14 @@ connections_data = [
     { "from": "AF (Monitoring) - Exit", "to": "AF (Monitoring) - Root Node", "requires": [] },
     # since upper AFM is inaccessible otherwise, the mod will unlock AFM's root node when you walk into AFM
 
-    { "from": "AF (Monitoring) - Exit", "to": "AF (Elevator) - Upper Root Node", "requires": [], "portal_name": "AFM_RIGHT_PORTAL" },
-    { "from": "AF (Elevator) - Upper Root Node", "to": "AF (Monitoring) - Exit", "requires": [],
+    { "from": "AF (Monitoring) - Exit", "to": "AF (Elevator) - Upper Left Exit", "requires": [], "portal_name": "AFM_RIGHT_PORTAL" },
+    { "from": "AF (Elevator) - Upper Left Exit", "to": "AF (Monitoring) - Exit", "requires": [],
       "portal_name": "AFE_UPPER_LEFT_PORTAL", "bow_hovers": 1 },
 
     # Apeman Facility (Elevator)
+    { "from": "AF (Elevator) - Upper Left Exit", "to": "AF (Elevator) - Upper Root Node", "requires": [] },
+    { "from": "AF (Elevator) - Upper Root Node", "to": "AF (Elevator) - Upper Left Exit", "requires": [] },
+
     {
         "from": "AF (Elevator) - Upper Root Node", "to": "AF (Elevator) - Enter Tutorial Arena",
         "requires": [ { "anyOf": [
@@ -167,9 +170,9 @@ connections_data = [
     { "from": "AF (Elevator) - Baichang Arena", "to": "Central Hall - Center", "requires": [] }, # elevator
 
     # CTH's lower *left* exit
-    { "from": "AF (Elevator) - Right Exit", "to": "CTH - Lower Exits", "requires": [],
+    { "from": "AF (Elevator) - Right Exit", "to": "CTH - Lower Left Exit", "requires": [],
       "portal_name": "AFE_RIGHT_PORTAL", "bow_hovers": 1 },
-    { "from": "CTH - Lower Exits", "to": "AF (Elevator) - Right Exit", "requires": [], "portal_name": "CTH_LOWER_LEFT_PORTAL" },
+    { "from": "CTH - Lower Left Exit", "to": "AF (Elevator) - Right Exit", "requires": [], "portal_name": "CTH_LOWER_LEFT_PORTAL" },
 
     { "from": "AF (Elevator) - Lower Left Exit", "to": "AF (Depths) - Right Exit", "requires": [],
       "portal_name": "AFE_LOWER_LEFT_PORTAL", "bow_hovers": 1 },
@@ -308,8 +311,8 @@ connections_data = [
     { "from": "Factory (U) - Lower Right Exit", "to": "AF (Depths) - Upper Left Exit", "requires": [],
       "portal_name": "FU_LOWER_RIGHT_CRATES", "bow_hovers": 1 },
 
-    { "from": "AF (Depths) - Lower Left Exit", "to": "PR (West) - Root Node", "requires": [], "portal_name": "AFD_LOWER_LEFT_TRANSPORTER" },
-    { "from": "PR (West) - Root Node", "to": "AF (Depths) - Lower Left Exit", "requires": [], "portal_name": "PRW_LEFT_TRANSPORTER" },
+    { "from": "AF (Depths) - Lower Left Exit", "to": "PR (West) - Left Transporter", "requires": [], "portal_name": "AFD_LOWER_LEFT_TRANSPORTER" },
+    { "from": "PR (West) - Left Transporter", "to": "AF (Depths) - Lower Left Exit", "requires": [], "portal_name": "PRW_LEFT_TRANSPORTER" },
 
     # Central Hall
     { "from": "Central Hall - Center", "to": "Central Hall - Left", "requires": [
@@ -339,7 +342,8 @@ connections_data = [
     },
     { "from": "Central Hall - Center", "to": "FSP - Root Node", "requires": [] }, # rando will make this a one-way door
 
-    { "from": "Central Hall - Right Vents", "to": "CTH - Above Elevator", "requires": [],
+    { "from": "Central Hall - Right Vents", "to": "Central Hall - Fall Down Elevator Shaft", "requires": [] },
+    { "from": "Central Hall - Fall Down Elevator Shaft", "to": "CTH - Fall Down Left Elevator Shaft", "requires": [],
       "portal_name": "CH_BOTTOM_VENT_SHAFT", "one_way_target_name": "CTH_UPPER_LEFT_VENT_SHAFT" }, # one-way fall
 
     { "from": "Central Hall - Upper Right Exit", "to": "LYR - Left Exit", "requires": [], "portal_name": "CH_UPPER_RIGHT_PORTAL" },
@@ -355,8 +359,11 @@ connections_data = [
         "arrival_region": "CTH - Entering Through Upper Left Portal"
     },
 
-    { "from": "Central Hall - Left", "to": "Cortex Center - Right Exit", "requires": [], "portal_name": "CH_UPPER_LEFT_PORTAL" },
-    { "from": "Cortex Center - Right Exit", "to": "Central Hall - Left", "requires": [], "portal_name": "CC_RIGHT_PORTAL" },
+    { "from": "Central Hall - Left", "to": "Central Hall - Left Exit", "requires": [] },
+    { "from": "Central Hall - Left Exit", "to": "Central Hall - Left", "requires": [] },
+
+    { "from": "Central Hall - Left Exit", "to": "Cortex Center - Right Exit", "requires": [], "portal_name": "CH_UPPER_LEFT_PORTAL" },
+    { "from": "Cortex Center - Right Exit", "to": "Central Hall - Left Exit", "requires": [], "portal_name": "CC_RIGHT_PORTAL" },
 
     # Four Seasons Pavilion
     {
@@ -577,8 +584,9 @@ connections_data = [
             { "item": "Ledge Grab" }, { "item": "Air Dash" }, { "item": "Cloud Leap" } # and T-dash
         ]
     },
-    { "from": "CTH - Yanren Arena", "to": "CTH - Middle Left Exit & Elevator", "requires": [] }, # one-way door
-    { "from": "CTH - Above Elevator", "to": "CTH - Middle Left Exit & Elevator", "requires": [
+    { "from": "CTH - Yanren Arena", "to": "CTH - Left Elevator", "requires": [] }, # one-way door
+    { "from": "CTH - Fall Down Left Elevator Shaft", "to": "CTH - Above Left Elevator", "requires": [] },
+    { "from": "CTH - Above Left Elevator", "to": "CTH - Left Elevator", "requires": [
         { "anyOf": [ { "item": "Ledge Grab" }, { "item": "Cloud Leap" } ] }
     ] }, # not quite a one-way fall, but no locations and small ledges on the way
     { "from": "CTH - Upper Right Exit", "to": "CTH - Bottom of Large Shaft", "requires": [] }, # one-way door
@@ -637,22 +645,30 @@ connections_data = [
         "medium_requires": [{ "item": "Cloud Leap" }] # jump, T-dash, air jump
         # CL setup into bow hover into parry vault works, but is redundant with medium
     },
-    { "from": "CTH - Lower Right Vents", "to": "CTH - Lower Exits", "requires": [] }, # one-way fall
-    { "from": "CTH - Lower Exits", "to": "CTH - Lower Right Vents", "requires": [ { "anyOf": [
+    { "from": "CTH - Lower Right Vents", "to": "CTH - Between Lower Exits", "requires": [] }, # one-way fall
+    { "from": "CTH - Between Lower Exits", "to": "CTH - Lower Right Vents", "requires": [ { "anyOf": [
         { "item": "Grapple" }, { "item": "Cloud Leap" }
     ] } ] },
 
-    { "from": "CTH - Middle Left Exit & Elevator", "to": "Central Hall - Center", "requires": [] }, # elevator
+    { "from": "CTH - Between Lower Exits", "to": "CTH - Lower Left Exit", "requires": [] },
+    { "from": "CTH - Lower Left Exit", "to": "CTH - Between Lower Exits", "requires": [] },
+    { "from": "CTH - Between Lower Exits", "to": "CTH - Lower Right Exit", "requires": [] },
+    { "from": "CTH - Lower Right Exit", "to": "CTH - Between Lower Exits", "requires": [] },
 
-    { "from": "CTH - Middle Left Exit & Elevator", "to": "Galactic Dock - Root Node & Right Exit", "requires": [], "portal_name": "CTH_MIDDLE_LEFT_PORTAL" },
-    { "from": "Galactic Dock - Root Node & Right Exit", "to": "CTH - Middle Left Exit & Elevator", "requires": [], "portal_name": "GD_RIGHT_PORTAL" },
+    { "from": "CTH - Left Elevator", "to": "CTH - Middle Left Exit", "requires": [] },
+    { "from": "CTH - Middle Left Exit", "to": "CTH - Left Elevator", "requires": [] },
 
-    { "from": "CTH - Upper Right Exit", "to": "TRC - Ground Floor & Exits", "requires": [], "portal_name": "CTH_RIGHT_CRATES" },
-    { "from": "TRC - Ground Floor & Exits", "to": "CTH - Upper Right Exit", "requires": [], "portal_name": "TRC_LEFT_CRATES" },
+    { "from": "CTH - Middle Left Exit", "to": "Central Hall - Center", "requires": [] }, # elevator
+
+    { "from": "CTH - Middle Left Exit", "to": "Galactic Dock - Right Exit", "requires": [], "portal_name": "CTH_MIDDLE_LEFT_PORTAL" },
+    { "from": "Galactic Dock - Right Exit", "to": "CTH - Middle Left Exit", "requires": [], "portal_name": "GD_RIGHT_PORTAL" },
+
+    { "from": "CTH - Upper Right Exit", "to": "TRC - Bottom Left Exit", "requires": [], "portal_name": "CTH_RIGHT_CRATES" },
+    { "from": "TRC - Bottom Left Exit", "to": "CTH - Upper Right Exit", "requires": [], "portal_name": "TRC_LEFT_CRATES" },
 
     # CTH's lower *right* exit
-    { "from": "CTH - Lower Exits", "to": "PR (East) - Right Transporter", "requires": [], "portal_name": "CTH_LOWER_RIGHT_TRANSPORTER" },
-    { "from": "PR (East) - Right Transporter", "to": "CTH - Lower Exits", "requires": [], "portal_name": "PRE_RIGHT_TRANSPORTER" },
+    { "from": "CTH - Lower Right Exit", "to": "PR (East) - Right Transporter", "requires": [], "portal_name": "CTH_LOWER_RIGHT_TRANSPORTER" },
+    { "from": "PR (East) - Right Transporter", "to": "CTH - Lower Right Exit", "requires": [], "portal_name": "PRE_RIGHT_TRANSPORTER" },
 
     # Power Reservoir (East)
     { "from": "PR (East) - Right Transporter", "to": "PR (East) - Root Node", "requires": [
@@ -711,9 +727,9 @@ connections_data = [
         "medium_requires": [ { "item": "Trick - Bow Hover" } ] # from the upper level
         # LS parry hover would work if we had a non-CL setup here; CL is redundant with the vanilla connection to URRS
     },
-    { "from": "PR (Central) - Building Right of Light Bridge", "to": "PR (Central) - Light Bridge", "requires": [] }, # one-way door
-    { "from": "PR (Central) - Light Bridge", "to": "PR (Central) - Backup Control Room", "requires": [] }, # one-way fall
-    { "from": "PR (Central) - Backup Control Room", "to": "PR (Central) - Light Bridge", "requires": [] }, # hacking to unlock door right of Backup Control Room
+    { "from": "PR (Central) - Building Right of Light Bridge", "to": "PR (Central) - In Front of Light Bridge", "requires": [] }, # one-way door
+    { "from": "PR (Central) - In Front of Light Bridge", "to": "PR (Central) - Backup Control Room", "requires": [] }, # one-way fall
+    { "from": "PR (Central) - Backup Control Room", "to": "PR (Central) - In Front of Light Bridge", "requires": [] }, # hacking to unlock door right of Backup Control Room
     { "from": "PR (Central) - Left Transporter", "to": "PR (Central) - Chest Near Left Transporter",
      "requires": [ { "item": "Cloud Leap" }, { "item": "Ledge Grab" }
         ],
@@ -748,19 +764,25 @@ connections_data = [
             { "anyOf": [ { "item": "Ledge Grab" }, { "item": "Cloud Leap" } ] }
         ]
     }, # parry hover would work, but the only ledge close enough needs CL
-    { "from": "PR (Central) - Chest Left of Light Bridge", "to": "PR (Central) - Light Bridge", "requires": [] }, # one-way door
+    { "from": "PR (Central) - Chest Left of Light Bridge", "to": "PR (Central) - In Front of Light Bridge", "requires": [] }, # one-way door
+
+    { "from": "PR (Central) - In Front of Light Bridge", "to": "PR (Central) - Light Bridge Exit", "requires": [] },
+    { "from": "PR (Central) - Light Bridge Exit", "to": "PR (Central) - In Front of Light Bridge", "requires": [] },
 
     { "from": "PR (Central) - Left Transporter", "to": "PR (West) - Right Transporter", "requires": [], "portal_name": "PRC_LEFT_TRANSPORTER" },
     { "from": "PR (West) - Right Transporter", "to": "PR (Central) - Left Transporter", "requires": [], "portal_name": "PRW_RIGHT_TRANSPORTER" },
 
-    { "from": "PR (Central) - Light Bridge", "to": "Radiant Pagoda - Root Node", "requires": [
+    { "from": "PR (Central) - Light Bridge Exit", "to": "Radiant Pagoda - Left Exit", "requires": [
         { "region": "PR (Central) - Backup Control Room" } # AND hacking to restore power
     ], "portal_name": "PRC_BOSS_PORTAL" },
 
     # walking out of RP just works, even without the light bridge
-    { "from": "Radiant Pagoda - Root Node", "to": "PR (Central) - Light Bridge", "requires": [], "portal_name": "RP_PORTAL" },
+    { "from": "Radiant Pagoda - Left Exit", "to": "PR (Central) - Light Bridge Exit", "requires": [], "portal_name": "RP_PORTAL" },
 
     # Power Reservoir (West)
+    { "from": "PR (West) - Left Transporter", "to": "PR (West) - Root Node", "requires": [] },
+    { "from": "PR (West) - Root Node", "to": "PR (West) - Left Transporter", "requires": [] },
+
     {
         "from": "PR (West) - Root Node", "to": "PR (West) - Guarded Chest",
         "requires": [ { "anyOf": [
@@ -823,6 +845,9 @@ connections_data = [
     { "from": "PR (West) - Above Power Lines", "to": "PR (West) - Right Transporter", "requires": [] }, # one-way door
 
     # Radiant Pagoda
+    { "from": "Radiant Pagoda - Left Exit", "to": "Radiant Pagoda - Root Node", "requires": [] },
+    { "from": "Radiant Pagoda - Root Node", "to": "Radiant Pagoda - Left Exit", "requires": [] },
+
     { "from": "Radiant Pagoda - Root Node", "to": "Radiant Pagoda - After Yingzhao", "requires": [] }, # TODO: combat logic?
     { "from": "Radiant Pagoda - After Yingzhao", "to": "Central Hall - Center", "requires": [] }, # elevator
 
@@ -870,12 +895,15 @@ connections_data = [
     },
     { "from": "LYR - Root Node", "to": "TRC - Upper Exit", "requires": [ { "item": "Elevator Access Token" } ] },
 
-    { "from": "LYR - Root Node", "to": "Yinglong Canal - Upper Exit", "requires": [], "portal_name": "LYR_BOTTOM_PORTAL" },
-    { "from": "Yinglong Canal - Upper Exit", "to": "LYR - Root Node", "requires": [], "portal_name": "YC_TOP_PORTAL" },
+    { "from": "LYR - Root Node", "to": "LYR - Bottom Exit", "requires": [] },
+    { "from": "LYR - Bottom Exit", "to": "LYR - Root Node", "requires": [] },
 
-    { "from": "LYR - Right Exit", "to": "GoS (Entry) - Root Node", "requires": [],
+    { "from": "LYR - Bottom Exit", "to": "Yinglong Canal - Upper Exit", "requires": [], "portal_name": "LYR_BOTTOM_PORTAL" },
+    { "from": "Yinglong Canal - Upper Exit", "to": "LYR - Bottom Exit", "requires": [], "portal_name": "YC_TOP_PORTAL" },
+
+    { "from": "LYR - Right Exit", "to": "GoS (Entry) - Left Exit", "requires": [],
       "portal_name": "LYR_RIGHT_PORTAL", "bow_hovers": 1 },
-    { "from": "GoS (Entry) - Root Node", "to": "LYR - Right Exit", "requires": [],
+    { "from": "GoS (Entry) - Left Exit", "to": "LYR - Right Exit", "requires": [],
       "portal_name": "GOSY_LEFT_PORTAL", "bow_hovers": 1 },
 
     { "from": "LYR - Upper Exit", "to": "Sky Tower - Lower Exit", "requires": [], "portal_name": "LYR_TOP_ELEVATOR" },
@@ -899,10 +927,12 @@ connections_data = [
     { "from": "Greenhouse - Shuigui Arena", "to": "Greenhouse - Chiyou & 1st Waterfall Hack", "requires": [ { "item": "Mystic Nymph: Scout Mode" } ] },
 
     # one-way fall
-    { "from": "Greenhouse - 2nd Waterfall Hack", "to": "W&OS - Center", "requires": [],
+    { "from": "Greenhouse - 2nd Waterfall Hack", "to": "Greenhouse - Fall Down Waterfall Pit", "requires": [] },
+    { "from": "Greenhouse - Fall Down Waterfall Pit", "to": "W&OS - Fall Into Center", "requires": [],
       "portal_name": "GREENHOUSE_BOTTOM_PORTAL", "one_way_target_name": "WOS_TOP_PORTAL", "target_bow_hovers": 1 },
 
     # Water & Oxygen Synthesis
+    { "from": "W&OS - Fall Into Center", "to": "W&OS - Center", "requires": [] },
     {
         "from": "W&OS - Center", "to": "W&OS - Left Exit",
         "requires": [ { "anyOf": [
@@ -970,10 +1000,13 @@ connections_data = [
         "arrival_region": "Yinglong Canal - Right Exit Forced Open By ER"
     },
 
-    { "from": "W&OS - Right Exit", "to": "Agrarian Hall - Root Node", "requires": [], "portal_name": "WOS_RIGHT_PORTAL" },
-    { "from": "Agrarian Hall - Root Node", "to": "W&OS - Right Exit", "requires": [], "portal_name": "AH_RIGHT_ELEVATOR" },
+    { "from": "W&OS - Right Exit", "to": "Agrarian Hall - Right Elevator", "requires": [], "portal_name": "WOS_RIGHT_PORTAL" },
+    { "from": "Agrarian Hall - Right Elevator", "to": "W&OS - Right Exit", "requires": [], "portal_name": "AH_RIGHT_ELEVATOR" },
 
     # Agrarian Hall
+    { "from": "Agrarian Hall - Right Elevator", "to": "Agrarian Hall - Root Node", "requires": [] },
+    { "from": "Agrarian Hall - Root Node", "to": "Agrarian Hall - Right Elevator", "requires": [] },
+
     { "from": "Agrarian Hall - Root Node", "to": "Agrarian Hall - After Goumang", "requires": [] }, # TODO: combat logic?
     { "from": "Agrarian Hall - After Goumang", "to": "Agrarian Hall - Root Node", "requires": [] },
 
@@ -1017,8 +1050,8 @@ connections_data = [
         ] # T-dash setup is fine here
     },
     { "from": "Yinglong Canal - Above Egg Cave", "to": "Yinglong Canal - Farmland Markings", "requires": [] }, # fall
-    { "from": "Yinglong Canal - Above Egg Cave", "to": "Yinglong Canal - Egg Cave & Left Exit", "requires": [] }, # fall
-    { "from": "Yinglong Canal - Egg Cave & Left Exit", "to": "Yinglong Canal - Above Egg Cave",
+    { "from": "Yinglong Canal - Above Egg Cave", "to": "Yinglong Canal - Egg Cave", "requires": [] }, # fall
+    { "from": "Yinglong Canal - Egg Cave", "to": "Yinglong Canal - Above Egg Cave",
       "requires": [ { "item": "Cloud Leap" } ],
       "ls_requires": [ { "item": "Ledge Grab" }, { "item": "Trick - Bow Hover"}, { "item": "Air Dash"} ]
       # obtain ledge storage then hover to the right below egg check, then vault over spikes and air dash, rest of climb is possible with vaults.
@@ -1033,12 +1066,15 @@ connections_data = [
         { "item": "Grapple" },
         [ { "item": "Cloud Leap" }, { "item": "Ledge Grab" } ]
     ] } ] },
-    { "from": "Yinglong Canal - Egg Cave & Left Exit", "to": "Yinglong Canal - Root Node", "requires": [ # climbing to hack point above one-way door
+    { "from": "Yinglong Canal - Egg Cave", "to": "Yinglong Canal - Root Node", "requires": [ # climbing to hack point above one-way door
         { "anyOf": [ { "item": "Cloud Leap" }, { "item": "Wall Climb" }, { "item": "Ledge Grab" } ] }
     ] },
 
-    { "from": "Yinglong Canal - Egg Cave & Left Exit", "to": "TRC - Ground Floor & Exits", "requires": [], "portal_name": "YC_LEFT_PORTAL" },
-    { "from": "TRC - Ground Floor & Exits", "to": "Yinglong Canal - Egg Cave & Left Exit", "requires": [], "portal_name": "TRC_RIGHT_PORTAL" },
+    { "from": "Yinglong Canal - Egg Cave", "to": "Yinglong Canal - Left Exit", "requires": [] },
+    { "from": "Yinglong Canal - Left Exit", "to": "Yinglong Canal - Egg Cave", "requires": [] },
+
+    { "from": "Yinglong Canal - Left Exit", "to": "TRC - Bottom Right Exit", "requires": [], "portal_name": "YC_LEFT_PORTAL" },
+    { "from": "TRC - Bottom Right Exit", "to": "Yinglong Canal - Left Exit", "requires": [], "portal_name": "TRC_RIGHT_PORTAL" },
 
     # Factory (Great Hall)
     { "from": "Factory (GH) - Right Exit", "to": "Factory (GH) - Lower Levels & Root Node", "requires": [ { "anyOf": [
@@ -1098,13 +1134,14 @@ connections_data = [
     { "from": "Factory (GH) - Platform Above Factory (Underground)", "to": "Factory (GH) - Lower Levels & Root Node", "requires": [ { "anyOf": [
         { "item": "Wall Climb" }, { "item": "Ledge Grab" }, { "item": "Cloud Leap" }
     ] } ] },
+    { "from": "Factory (GH) - Platform Above Factory (Underground)", "to": "Factory (GH) - Fall Into Factory (Underground) Pit", "requires": [] },
 
     {"from": "Factory (GH) - One-Way Return from Underground", "to": "Factory (GH) - Platform Above Factory (Underground)", "requires": [] }, # one-way door
 
-    { "from": "Factory (GH) - Left Exit", "to": "OW - Root Node & Middle Exits", "requires": [], "portal_name": "FGH_LEFT_PORTAL" },
-    { "from": "OW - Root Node & Middle Exits", "to": "Factory (GH) - Left Exit", "requires": [], "portal_name": "OW_MIDDLE_RIGHT_PORTAL" },
+    { "from": "Factory (GH) - Left Exit", "to": "OW - Middle Right Exit", "requires": [], "portal_name": "FGH_LEFT_PORTAL" },
+    { "from": "OW - Middle Right Exit", "to": "Factory (GH) - Left Exit", "requires": [], "portal_name": "OW_MIDDLE_RIGHT_PORTAL" },
 
-    { "from": "Factory (GH) - Platform Above Factory (Underground)", "to": "Factory (U) - Upper Right Exit", "requires": [],
+    { "from": "Factory (GH) - Fall Into Factory (Underground) Pit", "to": "Factory (U) - Fall Into Upper Right", "requires": [],
       "portal_name": "FGH_BOTTOM_RIGHT_HOLE_PORTAL", "one_way_target_name": "FU_UPPER_RIGHT_HOLE_PORTAL" }, # one-way fall
 
     { "from": "Factory (U) - Upper Right Exit", "to": "Factory (GH) - One-Way Return from Underground", "requires": [], "portal_name": "FU_UPPER_RIGHT_SIDE_CAVE_PORTAL" },
@@ -1121,6 +1158,7 @@ connections_data = [
     ], "portal_name": "FPA_BOTTOM_LEFT_ELEVATOR" },
 
     # Factory (Underground)
+    { "from": "Factory (U) - Fall Into Upper Right", "to": "Factory (U) - Upper Right Exit", "requires": [] },
     { "from": "Factory (U) - Upper Right Exit", "to": "Factory (U) - Upper Central Platform", "requires": [] }, # fall
     { "from": "Factory (U) - Upper Central Platform", "to": "Factory (U) - Upper Right Exit", "requires": [
         { "item": "Cloud Leap" }, { "item": "Ledge Grab" }
@@ -1189,9 +1227,9 @@ connections_data = [
     { "from": "Factory (U) - Lower Right Exit", "to": "Factory (U) - Middle Right Exit", "requires": [ { "anyOf": [
         { "item": "Grapple" }, { "item": "Cloud Leap" }
     ] } ] },
-    { "from": "Factory (U) - Main Intersection", "to": "Factory (U) - Root Node & Lower Elevator", "requires": [] }, # fall from ropes on left
+    { "from": "Factory (U) - Main Intersection", "to": "Factory (U) - Root Node", "requires": [] }, # fall from ropes on left
     {
-        "from": "Factory (U) - Root Node & Lower Elevator", "to": "Factory (U) - Main Intersection",
+        "from": "Factory (U) - Root Node", "to": "Factory (U) - Main Intersection",
         "requires": [ { "anyOf": [
             { "item": "Air Dash" }, { "item": "Cloud Leap" }
         ] } ], # either CL up to the chest and ropes, or (AD OR CL) over the spikes to the statue
@@ -1212,7 +1250,7 @@ connections_data = [
         { "anyOf": [ { "item": "Air Dash" }, { "item": "Cloud Leap" } ] }
     ] },
     {
-        "from": "Factory (U) - Root Node & Lower Elevator", "to": "Factory (U) - Crystal Passage",
+        "from": "Factory (U) - Root Node", "to": "Factory (U) - Crystal Passage",
         "requires": [
             { "item": "Wall Climb" },
             { "anyOf": [ { "item": "Air Dash" }, { "item": "Cloud Leap" } ] }
@@ -1224,12 +1262,12 @@ connections_data = [
             # ledge to the Crystal Passage platform, we can assume T-dash access in this case
         ]
     },
-    { "from": "Factory (U) - Crystal Passage", "to": "Factory (U) - Root Node & Lower Elevator", "requires": [] }, # single jump is enough to clear the spikes
-    { "from": "Factory (U) - Root Node & Lower Elevator", "to": "Factory (U) - Box After Laser", "requires": [
+    { "from": "Factory (U) - Crystal Passage", "to": "Factory (U) - Root Node", "requires": [] }, # single jump is enough to clear the spikes
+    { "from": "Factory (U) - Root Node", "to": "Factory (U) - Box After Laser", "requires": [
         { "item": "Air Dash" }, # to get past the laser
         { "anyOf": [ { "item": "Cloud Leap" }, { "item": "Ledge Grab" } ] } # to get on top of the box
     ] },
-    { "from": "Factory (U) - Box After Laser", "to": "Factory (U) - Root Node & Lower Elevator", "requires": [
+    { "from": "Factory (U) - Box After Laser", "to": "Factory (U) - Root Node", "requires": [
         { "item": "Air Dash" } # in this direction, only the laser is a problem
     ] },
     { "from": "Factory (U) - Box After Laser", "to": "Factory (U) - Left Exit", "requires": [
@@ -1287,8 +1325,11 @@ connections_data = [
     { "from": "AM - Left Exit", "to": "Factory (U) - Middle Right Exit", "requires": [],
       "portal_name": "AM_LEFT_PORTAL", "bow_hovers": 2 },
 
-    { "from": "Factory (U) - Root Node & Lower Elevator", "to": "Factory (MR) - Right Elevator", "requires": [], "portal_name": "FU_BOTTOM_ELEVATOR" },
-    { "from": "Factory (MR) - Right Elevator", "to": "Factory (U) - Root Node & Lower Elevator", "requires": [], "portal_name": "FMR_RIGHT_ELEVATOR" },
+    { "from": "Factory (U) - Root Node", "to": "Factory (U) - Lower Elevator", "requires": [] },
+    { "from": "Factory (U) - Lower Elevator", "to": "Factory (U) - Root Node", "requires": [] },
+
+    { "from": "Factory (U) - Lower Elevator", "to": "Factory (MR) - Right Elevator", "requires": [], "portal_name": "FU_BOTTOM_ELEVATOR" },
+    { "from": "Factory (MR) - Right Elevator", "to": "Factory (U) - Lower Elevator", "requires": [], "portal_name": "FMR_RIGHT_ELEVATOR" },
 
     { "from": "Factory (U) - Left Exit", "to": "OW - Lower Right Exit", "requires": [],
       "portal_name": "FU_LEFT_PORTAL", "bow_hovers": 1 },
@@ -1323,7 +1364,7 @@ connections_data = [
             # except we skip the (LG or TCK) and (Nymph or CL) because the triple jump already required LG and CL
         ]
     },
-    { "from": "OW - Lower Right Exit", "to": "OW - Root Node & Middle Exits", "requires": [
+    { "from": "OW - Lower Right Exit", "to": "OW - Root Node", "requires": [
         { "region": "OW - Activate Crates And Return" },
         { "anyOf": [ # to jump from the lower crate track to the upper one
             [ { "item": "Wall Climb" }, { "item": "Cloud Leap" } ],
@@ -1331,12 +1372,19 @@ connections_data = [
             [ { "item": "Cloud Leap" }, { "item": "Ledge Grab" } ]
         ] }
     ] },
-    { "from": "OW - Root Node & Middle Exits", "to": "OW - Lower Right Exit", "requires": [] }, # fall down
+    { "from": "OW - Root Node", "to": "OW - Lower Right Exit", "requires": [] }, # fall down
+
+    { "from": "OW - Middle Left Exit", "to": "OW - Root Node", "requires": [] },
+    { "from": "OW - Root Node", "to": "OW - Middle Left Exit", "requires": [] },
+
+    { "from": "OW - Middle Right Exit", "to": "OW - Root Node", "requires": [] },
+    { "from": "OW - Root Node", "to": "OW - Middle Right Exit", "requires": [] },
+
     # The crates in the middle of OW are active without hacking the panel in the bottom left.
     # The crate track you start on goes to "OW: Enemy Gauntlet Room". On the way up you'll see another track on the left
     # that goes to "OW: Crusher Gauntlet", and a third track on the right that goes to "OW - Shortcut Elevator".
     {
-        "from": "OW - Root Node & Middle Exits", "to": "OW - Shortcut Elevator",
+        "from": "OW - Root Node", "to": "OW - Shortcut Elevator",
         "requires": [
             { "item": "Wall Climb" },
             { "anyOf": [ { "item": "Air Dash" }, { "item": "Cloud Leap" } ] }
@@ -1345,9 +1393,9 @@ connections_data = [
         # T-Dash over to the other track instead of using CL or AD.
         # Swift Runner also works instead of a T-Dash but seems redundant.
     }, # I suspect this is possible without wall climb, but the crushers and unsafe crates make it totally impractical.
-    { "from": "OW - Shortcut Elevator", "to": "OW - Root Node & Middle Exits", "requires": [] }, # hacking
+    { "from": "OW - Shortcut Elevator", "to": "OW - Root Node", "requires": [] }, # hacking
     {
-        "from": "OW - Root Node & Middle Exits", "to": "OW - Outside Enemy Gauntlet Room",
+        "from": "OW - Root Node", "to": "OW - Outside Enemy Gauntlet Room",
         "requires": [ { "anyOf": [
             { "location": "OW: Crusher Gauntlet" }, # one-way door
             { "item": "Wall Climb" }, # simply ride any box with a green side all the way
@@ -1394,8 +1442,8 @@ connections_data = [
     { "from": "OW - Robot", "to": "OW - Upper Left Exit", "requires": [] }, # hacking, one-way robot-breakable box
 
     # OW's *left* middle exit
-    { "from": "OW - Root Node & Middle Exits", "to": "Yangu Hall - Right Exit", "requires": [], "portal_name": "OW_MIDDLE_LEFT_PORTAL" },
-    { "from": "Yangu Hall - Right Exit", "to": "OW - Root Node & Middle Exits", "requires": [], "portal_name": "YH_RIGHT_PORTAL" },
+    { "from": "OW - Middle Left Exit", "to": "Yangu Hall - Right Exit", "requires": [], "portal_name": "OW_MIDDLE_LEFT_PORTAL" },
+    { "from": "Yangu Hall - Right Exit", "to": "OW - Middle Left Exit", "requires": [], "portal_name": "YH_RIGHT_PORTAL" },
 
     { "from": "OW - Upper Left Exit", "to": "IW - Right Exit", "requires": [], "portal_name": "OW_UPPER_LEFT_CRATES" },
     { "from": "IW - Right Exit", "to": "OW - Upper Left Exit", "requires": [], "portal_name": "IW_RIGHT_CRATES" },
@@ -1475,12 +1523,15 @@ connections_data = [
         "ls_requires": [ { "item": "Ledge Grab" }, { "item": "Cloud Leap" } ] # triple jump before the crusher hits you
     },
 
-    { "from": "IW - Root Node", "to": "BR - Upper Exit", "requires": [
+    { "from": "IW - Root Node", "to": "IW - Elevator", "requires": [] },
+    { "from": "IW - Elevator", "to": "IW - Root Node", "requires": [] },
+
+    { "from": "IW - Elevator", "to": "BR - Upper Exit", "requires": [
         # 1st terminal is near root node, reachable with only single jumps, rope and hacking
         # 1st terminal itself only requires hacking 2
         { "region": "IW - Bottom Left" } # also hacking 2
     ], "portal_name": "IW_BOTTOM_ELEVATOR" },
-    { "from": "BR - Upper Exit", "to": "IW - Root Node", "requires": [], "portal_name": "BR_TOP_ELEVATOR" },
+    { "from": "BR - Upper Exit", "to": "IW - Elevator", "requires": [], "portal_name": "BR_TOP_ELEVATOR" },
 
     # Boundless Repository
     { "from": "BR - Upper Exit", "to": "BR - Root Node", "requires": [] }, # TODO: combat logic?
@@ -1529,8 +1580,11 @@ connections_data = [
         { "region": "Yangu Hall - After Yanlao" } # AND hacking 3
     ] },
 
-    { "from": "BR - After Gauntlet", "to": "Yangu Hall - Left Exit", "requires": [], "portal_name": "BR_RIGHT_PORTAL" },
-    { "from": "Yangu Hall - Left Exit", "to": "BR - After Gauntlet", "requires": [], "portal_name": "YH_LEFT_PORTAL" },
+    { "from": "BR - After Gauntlet", "to": "BR - Right Exit", "requires": [] },
+    { "from": "BR - Right Exit", "to": "BR - After Gauntlet", "requires": [] },
+
+    { "from": "BR - Right Exit", "to": "Yangu Hall - Left Exit", "requires": [], "portal_name": "BR_RIGHT_PORTAL" },
+    { "from": "Yangu Hall - Right Exit", "to": "BR - After Gauntlet", "requires": [], "portal_name": "YH_LEFT_PORTAL" },
 
     # Yangu Hall
     { "from": "Yangu Hall - Left Exit", "to": "Yangu Hall - After Yanlao", "requires": [] }, # TODO: combat logic?
@@ -1900,11 +1954,13 @@ connections_data = [
     {"from": "Prison - Kanghui Level", "to": "Prison - After Warden Arena", "requires": []},
 
     # no combat logic for the Kanghui fight itself
-
-    { "from": "Prison - Kanghui Level", "to": "Factory (MR) - Left Elevator", "requires": [], "portal_name": "PRISON_ELEVATOR" },
+    
+    { "from": "Prison - Kanghui Level", "to": "Prison - Elevator", "requires": [] },
+    { "from": "Prison - Elevator", "to": "Prison - Kanghui Level", "requires": [] },
+    { "from": "Prison - Elevator", "to": "Factory (MR) - Left Elevator", "requires": [], "portal_name": "PRISON_ELEVATOR" },
     # one-way elevator, so this reverse connection is logically redundant / only here to get ER'd
-    { "from": "Factory (MR) - Left Elevator", "to": "Prison - Kanghui Level", "requires": [
-        { "region": "Prison - Kanghui Level" }
+    { "from": "Factory (MR) - Left Elevator", "to": "Prison - Elevator", "requires": [
+        { "region": "Prison - Elevator" }
     ], "portal_name": "FMR_LOWER_LEFT_ELEVATOR" },
 
     # Factory (Machine Room)
@@ -2086,19 +2142,24 @@ connections_data = [
         { "anyOf": [ { "item": "Cloud Leap" }, { "item": "Grapple" } ] }
     ] }, # one-way door
 
-    { "from": "Factory (PA) - Lower Right Exit", "to": "Factory (GH) - Above Root Node", "requires": [], "portal_name": "FPA_BOTTOM_RIGHT_ELEVATOR" },
+
+    { "from": "Factory (GH) - Above Root Node", "to": "Factory (GH) - Upper Right Elevator", "requires": [] },
+    { "from": "Factory (GH) - Upper Right Elevator", "to": "Factory (GH) - Above Root Node", "requires": [] },
+    { "from": "Factory (PA) - Lower Right Exit", "to": "Factory (GH) - Upper Right Elevator", "requires": [], "portal_name": "FPA_BOTTOM_RIGHT_ELEVATOR" },
     # one-way elevator, so this reverse connection is logically redundant / only here to get ER'd
-    { "from": "Factory (GH) - Above Root Node", "to": "Factory (PA) - Lower Right Exit", "requires": [
+    { "from": "Factory (GH) - Upper Right Elevator", "to": "Factory (PA) - Lower Right Exit", "requires": [
         { "region": "Factory (PA) - Lower Right Exit" }
     ], "portal_name": "FGH_TOP_RIGHT_ELEVATOR" },
 
-    { "from": "Factory (PA) - Upper Elevator", "to": "Shengwu Hall - Root Node", "requires": [], "portal_name": "FPA_TOP_ELEVATOR" },
+    { "from": "Factory (PA) - Upper Elevator", "to": "Shengwu Hall - Elevator", "requires": [], "portal_name": "FPA_TOP_ELEVATOR" },
     # one-way elevator, so this reverse connection is logically redundant / only here to get ER'd
-    { "from": "Shengwu Hall - Root Node", "to": "Factory (PA) - Upper Elevator", "requires": [
+    { "from": "Shengwu Hall - Elevator", "to": "Factory (PA) - Upper Elevator", "requires": [
         { "region": "Factory (PA) - Upper Elevator" }
     ], "portal_name": "SH_ELEVATOR" },
 
     # Shengwu Hall
+    { "from": "Shengwu Hall - Elevator", "to": "Shengwu Hall - Root Node", "requires": [] },
+    { "from": "Shengwu Hall - Root Node", "to": "Shengwu Hall - Elevator", "requires": [] },
     { "from": "Shengwu Hall - Root Node", "to": "Shengwu Hall - After Jiequan", "requires": [ { "item": "Charged Strike" } ] }, # TODO: (more) combat logic?
     # "Trick - Break CS Barrier With Bow" doesn't apply here because Jiequan's shield recharges
 
@@ -2117,17 +2178,26 @@ connections_data = [
     { "from": "UC - Camp", "to": "UC - Upper Cave", "requires": [
         { "anyOf": [ { "item": "Wall Climb" }, { "item": "Cloud Leap" } ] }
     ] },
-    { "from": "UC - Camp", "to": "Lieguan Arena", "requires": [] },
-    {"from": "Lieguan Arena", "to": "UC - Camp", "requires": []},
+    { "from": "UC - Camp", "to": "Village - Lieguan Arena", "requires": [] },
+    {"from": "Village - Lieguan Arena", "to": "UC - Camp", "requires": []},
 
-    { "from": "Lieguan Arena", "to": "Galactic Dock - Left Exit", "requires": [], "portal_name": "PBV_EAST_RIGHT_PORTAL" }, # TODO: combat logic?
+    { "from": "Village - Lieguan Arena", "to": "Village - Right Exit", "requires": [] },
+    { "from": "Village - Right Exit", "to": "Village - Lieguan Arena", "requires": [] },
+
+    { "from": "Village - Right Exit", "to": "Galactic Dock - Left Exit", "requires": [], "portal_name": "PBV_EAST_RIGHT_PORTAL" }, # TODO: combat logic?
     # one-way connection, so this reverse connection is logically redundant / only here to get ER'd
-    { "from": "Galactic Dock - Left Exit", "to": "Lieguan Arena", "requires": [], "portal_name": "GD_LEFT_PORTAL" },
+    { "from": "Galactic Dock - Left Exit", "to": "Village - Right Exit", "requires": [], "portal_name": "GD_LEFT_PORTAL" },
 
     # Galactic Dock
-    { "from": "Galactic Dock - Left Exit", "to": "Galactic Dock - Root Node & Right Exit", "requires": [] }, # one-way door
+    { "from": "Galactic Dock - Left Exit", "to": "Galactic Dock - Root Node", "requires": [] }, # one-way door
+    
+    { "from": "Galactic Dock - Root Node", "to": "Galactic Dock - Right Exit", "requires": [] },
+    { "from": "Galactic Dock - Right Exit", "to": "Galactic Dock - Root Node", "requires": [] },
 
     # Grotto of Scriptures (Entry)
+    { "from": "GoS (Entry) - Left Exit", "to": "GoS (Entry) - Root Node", "requires": [] },
+    { "from": "GoS (Entry) - Root Node", "to": "GoS (Entry) - Left Exit", "requires": [] },
+
     { "from": "GoS (Entry) - Root Node", "to": "GoS (Entry) - Treasure Room", "requires": [ { "item": "Cloud Leap" } ] },
     {
         "from": "GoS (Entry) - Root Node", "to": "GoS (Entry) - Coffin",
@@ -2203,7 +2273,8 @@ connections_data = [
     { "from": "GoS (Entry) - Elevator", "to": "GoS (Entry) - Upper Right Exit", "requires": [ { "item": "Cloud Leap" } ] },
     { "from": "GoS (Entry) - Upper Right Exit", "to": "GoS (Entry) - Elevator", "requires": [] }, # fall
 
-    { "from": "GoS (Entry) - Root Node", "to": "Greenhouse - Root Node", "requires": [],
+    { "from": "GoS (Entry) - Root Node", "to": "GoS (Entry) - Elevator Drop", "requires": [] },
+    { "from": "GoS (Entry) - Elevator Drop", "to": "Greenhouse - Fall Down Elevator Shaft", "requires": [],
       "portal_name": "GOSY_LOWER_ELEVATOR_SHAFT", "one_way_target_name": "GREENHOUSE_TOP_ELEVATOR_SHAFT" }, # one-way fall (scripted on first visit)
 
     { "from": "GoS (Entry) - Upper Right Exit", "to": "GoS (East) - Lower Exit", "requires": [], "portal_name": "GOSY_UPPER_RIGHT_PORTAL" },
@@ -2444,6 +2515,8 @@ connections_data = [
     ] },
     { "from": "GoS (West) - Above Western Cliffs", "to": "GoS (West) - Upper Left Exit", "requires": [] }, # one-way bridge hack
     { "from": "GoS (West) - Root Node", "to": "GoS (West) - Lower Right Elevator", "requires": [] }, # fall, press button for vertical green platforms, fall, one-way door
+    { "from": "GoS (West) - Above Western Cliffs", "to": "GoS (West) -  Door to Ancient Stone Pillar", "requires": [] },
+    { "from": "GoS (West) -  Door to Ancient Stone Pillar", "to": "GoS (West) - Above Western Cliffs", "requires": [] },
 
     { "from": "GoS (West) - Lower Right Elevator", "to": "GoS (Entry) - Elevator", "requires": [],
       "portal_name": "GOSW_LOWER_RIGHT_ELEVATOR", "bow_hovers": 1 },
@@ -2460,9 +2533,10 @@ connections_data = [
     { "from": "ED (Passages) - Upper Right Exit", "to": "GoS (West) - Upper Left Exit", "requires": [], "portal_name": "EDP_UPPER_RIGHT_PORTAL" },
 
     # Ancient Stone Pillar
-    # No root node in here, so no need for a 2nd region.
-    { "from": "GoS (West) - Above Western Cliffs", "to": "Ancient Stone Pillar - Before Ji", "requires": [], "portal_name": "GOSW_BOSS_PORTAL" },
-    { "from": "Ancient Stone Pillar - Before Ji", "to": "GoS (West) - Above Western Cliffs", "requires": [], "portal_name": "ASP_PORTAL" },
+    { "from": "GoS (West) -  Door to Ancient Stone Pillar", "to": "Ancient Stone Pillar - Left Exit", "requires": [], "portal_name": "GOSW_BOSS_PORTAL" },
+    { "from": "Ancient Stone Pillar - Left Exit", "to": "GoS (West) -  Door to Ancient Stone Pillar", "requires": [], "portal_name": "ASP_PORTAL" },
+    { "from": "Ancient Stone Pillar - Left Exit", "to": "Ancient Stone Pillar - Before Ji", "requires": [] },
+    { "from": "Ancient Stone Pillar - Before Ji", "to": "Ancient Stone Pillar - Left Exit", "requires": [] },
     {
         "from": "Ancient Stone Pillar - Before Ji", "to": "Ancient Stone Pillar - After Ji",
         "requires": [
@@ -2878,17 +2952,20 @@ connections_data = [
     },
     { "from": "ED (Passages) - End Of Laser Gauntlet", "to": "ED (Passages) - Above Right Transporter", "requires": [] }, # one-way door
 
-    { "from": "ED (Passages) - Upper Elevator", "to": "ED (Living Area) - Root Node & Lower Elevator", "requires": [], "portal_name": "EDP_TOP_ELEVATOR" },
-    { "from": "ED (Living Area) - Root Node & Lower Elevator", "to": "ED (Passages) - Upper Elevator", "requires": [], "portal_name": "EDLA_BOTTOM_ELEVATOR" },
+    { "from": "ED (Passages) - Upper Elevator", "to": "ED (Living Area) - Lower Elevator", "requires": [], "portal_name": "EDP_TOP_ELEVATOR" },
+    { "from": "ED (Living Area) - Lower Elevator", "to": "ED (Passages) - Upper Elevator", "requires": [], "portal_name": "EDLA_BOTTOM_ELEVATOR" },
 
     # Empyrean Dist. (Living Area)
+    { "from": "ED (Living Area) - Lower Elevator", "to": "ED (Living Area) - Root Node", "requires": [] },
+    { "from": "ED (Living Area) - Root Node", "to": "ED (Living Area) - Lower Elevator", "requires": [] },
+
     {
-        "from": "ED (Living Area) - Root Node & Lower Elevator", "to": "ED (Living Area) - East Building Interior Part 1",
+        "from": "ED (Living Area) - Root Node", "to": "ED (Living Area) - East Building Interior Part 1",
         "requires": [{ "item": "Cloud Leap" }, { "item": "Ledge Grab" }], # AND hacking 2 to activate the lift
         "ls_requires": [{ "item": "Ledge Grab" }] # T-dash setup left of node into wall slide up the right edge of the map
     },
     {
-        "from": "ED (Living Area) - Root Node & Lower Elevator", "to": "ED (Living Area) - East Building Rooftops",
+        "from": "ED (Living Area) - Root Node", "to": "ED (Living Area) - East Building Rooftops",
         "ls_requires": [{ "item": "Ledge Grab" }] # wall slide even longer
     },
     { "from": "ED (Living Area) - East Building Interior Part 1", "to": "ED (Living Area) - East Building Interior Part 2", "requires": [
@@ -2945,7 +3022,7 @@ connections_data = [
     { "from": "ED (Living Area) - Five Bells Room", "to": "ED (Living Area) - Backer Room", "requires": [ { "item": "Charged Strike" } ] }, # to ring the bells
     { "from": "ED (Living Area) - Five Bells Room", "to": "ED (Living Area) - Left Exit", "requires": [] }, # fall
     { "from": "ED (Living Area) - Left Exit", "to": "ED (Living Area) - Five Bells Room", "requires": [ { "item": "Cloud Leap" } ] },
-    { "from": "ED (Living Area) - Left Exit", "to": "ED (Living Area) - Root Node & Lower Elevator", "requires": [] }, # one-way hacking 2 door
+    { "from": "ED (Living Area) - Left Exit", "to": "ED (Living Area) - Root Node", "requires": [] }, # one-way hacking 2 door
 
     { "from": "ED (Living Area) - Left Exit", "to": "ED (Sanctum) - Right Exit", "requires": [], "portal_name": "EDLA_LEFT_PORTAL" },
     { "from": "ED (Sanctum) - Right Exit", "to": "ED (Living Area) - Left Exit", "requires": [],
@@ -2999,6 +3076,8 @@ connections_data = [
         "medium_requires": [
             { "item": "Mystic Nymph: Scout Mode" }] # nymph to open the shortcut door, then t-dash over the water
     },
+    { "from": "ED (Sanctum) - Outside Nobility Hall", "to": "ED (Sanctum) - Nobility Hall Door", "requires": [] },
+    { "from": "ED (Sanctum) - Nobility Hall Door", "to": "ED (Sanctum) - Outside Nobility Hall", "requires": [] },
     { "from": "ED (Sanctum) - Below Nobility Hall", "to": "ED (Sanctum) - Root Node", "requires": [ { "item": "Super Mutant Buster" } ] },
     { "from": "ED (Sanctum) - Below Nobility Hall", "to": "ED (Sanctum) - Below Root Node", "requires": [
         { "item": "Super Mutant Buster" },
@@ -3012,12 +3091,19 @@ connections_data = [
     { "from": "ED (Sanctum) - Elevator", "to": "TRC - Upper Exit", "requires": [ { "item": "Elevator Access Token" } ] },
 
     # Nobility Hall
-    # No root node in here, so no need for a 2nd region.
-    { "from": "ED (Sanctum) - Outside Nobility Hall", "to": "Nobility Hall - Before Fengs", "requires": [], "portal_name": "EDS_BOSS_PORTAL" },
-    { "from": "Nobility Hall - Before Fengs", "to": "ED (Sanctum) - Outside Nobility Hall", "requires": [], "portal_name": "NH_PORTAL" },
+    { "from": "ED (Sanctum) - Nobility Hall Door", "to": "Nobility Hall - Right Exit", "requires": [], "portal_name": "EDS_BOSS_PORTAL" },
+    { "from": "Nobility Hall - Right Exit", "to": "ED (Sanctum) - Nobility Hall Door", "requires": [], "portal_name": "NH_PORTAL" },
+    { "from": "Nobility Hall - Right Exit", "to": "Nobility Hall - Before Fengs", "requires": [] },
+    { "from": "Nobility Hall - Before Fengs", "to": "Nobility Hall - Right Exit", "requires": [] },
     { "from": "Nobility Hall - Before Fengs", "to": "Nobility Hall - After Fengs", "requires": [] }, # TODO: combat logic?
 
     # Tiandao Research Center
+    { "from": "TRC - Bottom Left Exit", "to": "TRC - Ground Floor", "requires": [] },
+    { "from": "TRC - Ground Floor", "to": "TRC - Bottom Left Exit", "requires": [] },
+
+    { "from": "TRC - Bottom Right Exit", "to": "TRC - Ground Floor", "requires": [] },
+    { "from": "TRC - Ground Floor", "to": "TRC - Bottom Right Exit", "requires": [] },
+
     { "from": "TRC - Upper Exit", "to": "TRC - Root Node", "requires": [] }, # one-way door
     { "from": "TRC - Root Node", "to": "TRC - Lower Mutant Spike Room", "requires": [
         { "item": "Super Mutant Buster" },
@@ -3028,7 +3114,7 @@ connections_data = [
         { "item": "Super Mutant Buster" } # one-way mutant barrier
     ] },
     {
-        "from": "TRC - Ground Floor & Exits", "to": "TRC - Lower Sickbay",
+        "from": "TRC - Ground Floor", "to": "TRC - Lower Sickbay",
         "requires": [
             { "item": "Super Mutant Buster" },
             { "item": "Grapple" },
@@ -3073,13 +3159,13 @@ connections_data = [
     { "from": "TRC - Lower Right Stairwell", "to": "TRC - Mutant Barrier Platform", "requires": [
         [ { "item": "Cloud Leap" }, { "item": "Ledge Grab" } ]
     ] },
-    { "from": "TRC - Lower Right Stairwell", "to": "TRC - Ground Floor & Exits", "requires": [] }, # fall
+    { "from": "TRC - Lower Right Stairwell", "to": "TRC - Ground Floor", "requires": [] }, # fall
     {
         "from": "TRC - Lower Sickbay", "to": "TRC - Left Elevator Tendril",
         "requires": [ { "anyOf": [ { "item": "Cloud Leap" }, { "item": "Air Dash" } ] } ],
         "medium_requires": [] # T-dash
     },
-    { "from": "TRC - Ground Floor & Exits", "to": "TRC - Dusk Guardian HQ Upper Levels", "requires": [
+    { "from": "TRC - Ground Floor", "to": "TRC - Dusk Guardian HQ Upper Levels", "requires": [
         { "item": "Super Mutant Buster" },
         # left node
         { "region": "TRC - Left Elevator Tendril" },
@@ -3104,7 +3190,7 @@ connections_data = [
     # nothing for now
 
     # Root Node Items
-    { "from": "FSP - Root Node", "to": "OW - Root Node & Middle Exits", "requires": [
+    { "from": "FSP - Root Node", "to": "OW - Root Node", "requires": [
         { "item": "Outer Warehouse Root Node" }
     ] },
     { "from": "FSP - Root Node", "to": "Factory (GH) - Lower Levels & Root Node", "requires": [
